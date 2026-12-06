@@ -3,7 +3,7 @@
 Layers
 =========================================
 
-**Real layers on a Blender texture**, like in painting programs: groups, blend modes, opacity, lock and visibility, clipping, masks and non destructive adjustments, painted on the model or in the Image Editor.
+**Real layers on a Blender texture**, like in painting programs: groups, blend modes, opacity, lock and visibility, clipping, masks, non destructive adjustments and adjustment layers, and the ``Pass Through`` blend mode, painted on the model or in the Image Editor.
 
 The ``Layers`` panel (open) and the ``Layer Extras`` panel (closed by default) are in the sidebar (:kbd:`N`) > ``Pixel Art Studio`` tab, in the 3D Viewport and in the Image Editor.
 
@@ -21,7 +21,7 @@ Each row of the list, from left to right:
 * **Checkbox**: marks layers for ``Merge Selected`` and ``Group Layers`` (the list itself picks one row at a time).
 * **Arrow** (groups only): folds and unfolds the group.
 * **Bent arrow** (clipped layers only): click it to stop clipping.
-* **Icon**: a paint layer, a group (folder) or the pixel grid layer. On a layer with a mask, the icon and the mask icon beside the name pick what you paint: the layer's pixels or its mask.
+* **Icon**: a paint layer, a group (folder), the pixel grid layer or an adjustment layer (``fx``). On a layer with a mask, the icon and the mask icon beside the name pick what you paint: the layer's pixels or its mask.
 * **Name**: double-click to rename.
 * ``fx``: shown while an adjustment is on.
 * **Eye**: shows and hides the layer or group.
@@ -31,7 +31,7 @@ The column of buttons right of the list:
 
 * ``+``: adds a layer above the active one (inside the same group).
 * ``-``: removes the active layer (a group takes its layers along), or its mask while the mask is the one being painted.
-* **Duplicate**: copies the active layer above it, with its blend mode, opacity, adjustments and mask.
+* **Duplicate**: copies the active layer above it, with its blend mode, opacity, adjustments and mask (an adjustment layer too).
 * **Up and down arrows**: move the active layer in the stack. A group moves as a block, and a layer at the top or bottom of its group steps out of it. Where a group is in the way, a small menu asks: ``Move Up (Skip Group)`` / ``Move Down (Skip Group)``, or ``Move Inside Group`` (the one way into a group that already exists).
 * **Down arrow**: the ``Layer Operations`` menu (below).
 
@@ -39,23 +39,46 @@ Under the list, for the active layer or group:
 
 * **Blend mode** dropdown (``Normal`` by default).
 * ``Opacity``.
+* On an adjustment layer, its adjustments, with ``+`` to add one (see :ref:`adjustment-layers`).
 
 While the texture is filtered (``Linear`` or ``N64 (3 Point)``), the panel ends with ``Seam padding fills the margin`` / ``while the texture is filtered`` (see :ref:`seam-padding`).
 
 Layer Operations menu
 ---------------------
 
-* ``Merge Down`` (:kbd:`Ctrl+Shift+E`): merges the active layer into the paint layer under it. The result keeps the lower layer's name, blend mode and adjustments.
+* ``Add Adjustment Layer``: ``Brightness/Contrast``, ``Hue/Saturation`` or ``Color Curve`` (see :ref:`adjustment-layers`).
+* ``Merge Down`` (:kbd:`Ctrl+Shift+E`): merges the active layer into the paint layer under it, keeping the lower layer's name.
 * ``Merge Selected``: merges every checked layer into the lowest of them.
 * ``Group Layers``: wraps the checked layers (or the active one) into a group. It takes the whole run from the topmost checked layer to the lowest one, unchecked layers in between included.
 * ``Ungroup``: dissolves the active group, its layers move up a level.
 * ``Select Pixels``: selects every pixel the active layer has painted.
-* ``Add Layer Mask``, ``Apply Layer Mask`` and ``Delete Layer Mask`` (see :ref:`layer-masks`).
+* ``Add Layer Mask``, ``Apply Layer Mask`` and ``Delete Layer Mask`` (see :ref:`layer-masks`). Notice: ``Apply Layer Mask`` cannot be applyed on adjustment layers and ``Pass Through`` layers.
 * ``Clip to Layer Below`` (see :ref:`clipping-layers`).
 * ``Mask Enabled`` (on a layer with a mask): switches the mask off without losing it.
 
-.. warning::
-    Merging bakes the upper layer as ``Normal``: its blend mode and adjustments are not carried into the merged pixels (its opacity, mask and clip are). Hidden layers merge too. :kbd:`Ctrl+Z` if it doesn't look right.
+What happens when you merge (it works like Krita):
+
+* **The result looks the same as before the merge.**
+
+  * The opacity, mask and adjustments of each layer are baked into the pixels.
+  * All layers with the same blend mode: the merged layer keeps that mode.
+  * Layers with different blend modes: each layer keeps its look, and the merged layer becomes ``Normal``.
+
+* **Hidden layers are not merged.**
+
+  * ``Merge Down`` is greyed out when the active layer is hidden.
+  * ``Merge Down`` can't merge into a hidden layer.
+  * ``Merge Selected``: a hidden layer among the checked layers goes away with the merge. Nothing of it goes into the result.
+
+* **Adjustment layers and** ``Pass Through`` **layers:**
+
+  * ``Merge Down`` bakes the effect into the layer right below it, only that one.
+  * Warning: the other layers below lose the effect, so they look like before you added the adjustment or ``Pass Through`` layer.
+  * You can't merge a layer into an adjustment layer or a ``Pass Through`` layer.
+
+* **Clipped layers:** a clipped layer only shows inside the layer below it. When you merge it down, the hidden part (outside the layer below) is deleted. You get what you saw.
+
+Don't like the result? :kbd:`Ctrl+Z`.
 
 Groups
 ------
@@ -66,16 +89,59 @@ Groups
 * Folding a group that holds the active layer makes the group itself active.
 * A group can't be painted, but the Move tool and the transform box move and transform every layer inside it.
 * ``-`` on a group deletes it with all its layers. ``Ungroup`` keeps the layers.
+* A group set to ``Pass Through``: its layers blend directly with the layers below the group, like the group wasn't there. E.g.: an adjustment layer inside the group also changes the layers below the group (see :ref:`pass-through`).
 
 Blend modes
 -----------
 
-All 19 blend modes of `Aseprite <https://www.aseprite.org/>`_, on layers and on groups: ``Normal``, ``Multiply``, ``Darken``, ``Color Burn``, ``Lighten``, ``Screen``, ``Color Dodge``, ``Addition``, ``Overlay``, ``Soft Light``, ``Hard Light``, ``Difference``, ``Exclusion``, ``Subtract``, ``Divide``, ``Hue``, ``Saturation``, ``Color`` and ``Luminosity``.
+All 19 blend modes of `Aseprite <https://www.aseprite.org/>`_, on layers and on groups: ``Normal``, ``Multiply``, ``Darken``, ``Color Burn``, ``Lighten``, ``Screen``, ``Color Dodge``, ``Addition``, ``Overlay``, ``Soft Light``, ``Hard Light``, ``Difference``, ``Exclusion``, ``Subtract``, ``Divide``, ``Hue``, ``Saturation``, ``Color`` and ``Luminosity``. Plus ``Pass Through`` (last in the list), which works differently (see :ref:`pass-through`).
 
 * A blend mode never changes alpha: it can't make a texel appear or vanish.
 * Where nothing is underneath, the layer shows as painted (``Multiply`` on the bottom layer doesn't turn the drawing black).
 
 .. image:: _static/images/v2/layers-blend-modes.png
+
+.. _pass-through:
+
+Pass Through
+------------
+
+**Non-destructive Blur, Scramble and Shading.** Similar to the passthrough layers of Substance Painter.
+
+How to use it:
+
+1. Add a new layer (``+``).
+2. Set blend mode to ``Pass Through``.
+3. Paint on the pass through layer with ``Blur``, ``Scramble`` or ``Shading`` (``Simple Shading`` or ``Hue Shifting``). The layers below are affected, non-destructively.
+
+Why use it:
+
+* **Live:** paint on the layers below and the effect updates. E.g.: blur an edge, then repaint the edge in new colors. The new colors are blurred too.
+* **Remove or reduce it:** hide the layer, lower its opacity or delete it.
+* **Limit it:** add a mask to the layer, or clip it to the layer below.
+* **Fade it with the Eraser.**
+
+  * The Eraser fades the effect by its ``Opacity``. E.g.: at 50% it leaves half of the blur or shading.
+  * One stroke fades it once. Going over the same spot in the same stroke doesn't fade it more. A second stroke fades it again.
+  * Pen pressure and soft custom brushes fade it less where they're lighter.
+  * Paint ``Blur``, ``Scramble`` or ``Shading`` again over a faded spot to bring it back to full.
+
+Good to know:
+
+* The effect shows only in ``Pass Through`` mode. Set the layer to ``Normal`` and the effect is gone. Set it back to ``Pass Through`` and the effect is back.
+* The other tools (``Brush``, shapes, ``Bucket``) paint normal pixels on the layer. These pixels show on top of the effect.
+* Shading: all the Shading on the layer uses the settings of your last Shading stroke. ``Color Replace`` doesn't work on a ``Pass Through`` layer.
+* The effect reaches only the layers below it **in the same group**. To reach the layers outside the group, set the group to ``Pass Through`` too.
+* ``Merge Down`` bakes the effect into the layer right below.
+* ``Texture Dilation`` and ``Apply Layer Mask`` don't work on a ``Pass Through`` layer.
+* A group can be ``Pass Through`` too, but it means something else: see the Groups section above.
+
+.. note::
+    Limits:
+
+    * Shading: a texel keeps 15 Shading strokes at most (by then it's white or black anyway).
+    * Scramble: a texel moves 3 texels away at most.
+    * ``Flip`` flips the scramble too. Rotate the layer with the transform box: the scramble moves with it, but its direction doesn't rotate.
 
 .. _clipping-layers:
 
@@ -106,6 +172,12 @@ Layer masks
 * ``Apply Layer Mask`` bakes the mask into the layer's pixels, ``Delete Layer Mask`` throws it away.
 * ``-`` (or :kbd:`Ctrl+Backspace`) while the mask is being painted removes the mask, not the layer.
 * The mask follows its layer: the Move tool and the transform box move both, and ``Duplicate`` copies it.
+* **Preview the mask:**
+
+  * Click the button right of the eye of the ``Mask`` row, or :kbd:`Alt+click` the mask icon (beside the layer's name, or on the ``Mask`` row).
+  * The canvas shows the mask: **white where the layer shows, black where it's hidden**, grey in between.
+  * To go back to the picture: click again, select another layer, or click the layer's icon to paint the layer again.
+  * The preview is never saved into the texture or exported.
 
 .. image:: _static/images/v2/layers-mask.png
 
@@ -138,12 +210,43 @@ Adjustments
 .. note::
     Closing ``Edit Adjustment`` keeps the values (they apply as you drag). :kbd:`Ctrl+Z` or set them back by hand.
 
+.. _adjustment-layers:
+
+Adjustment layers
+~~~~~~~~~~~~~~~~~
+
+**A layer that changes the colors of all the layers below it**, like the adjustment layers of Photoshop. E.g.: your character has 10 layers and you want to recolor the hand. Add one adjustment layer with a mask on the hand, instead of changing 10 layers.
+
+1. Optional: select the part to change (e.g. with the Magic Wand or the Lasso).
+2. Click ``Add Adjustment Layer`` (in ``Layer Extras``, or in the ``Layer Operations`` menu) and choose ``Brightness/Contrast``, ``Hue/Saturation`` or ``Color Curve``.
+
+   * The new layer goes above the active layer.
+   * With a selection, the layer gets a mask: it changes only the selected part.
+
+3. Set the values. They show in the ``Layers`` panel, under ``Opacity``. Click the adjustment's name to change its values, ``+`` to add another adjustment.
+
+* It has no pixels. It changes **all the layers below it** in the same group (or the whole stack, when it's not in a group). The layers above it don't change.
+* ``Opacity`` and ``Blend Mode`` work like on a normal layer. E.g.: 50% ``Opacity`` is half of the change.
+* **Mask:** paint the mask black where it shouldn't change anything (see :ref:`layer-masks`. You can preview the mask too).
+* **Clip** it to the layer below: it changes only that layer.
+* Hide it or delete it, and the old colors are back.
+* ``Merge Down`` bakes it into the layer right below (like Krita).
+* You can't paint pixels on it. Paint its mask instead.
+* With an adjustment layer active, ``Export PNG`` and ``Texture Dilation`` work on the whole texture.
+* ``Select Pixels`` selects where its mask isn't black (the whole canvas when it has no mask).
+
 Layer Extras
 ------------
 
 Under ``Adjustments``, the ``Layer Extras`` panel has:
 
-* ``Import PNG``: adds an image (``.png``, ``.jpg``, ``.bmp`` or ``.tga``) as a new layer above the active one, **at its own size, never scaled**. It's centered on the 3D cursor when the cursor sits on the model (3D Viewport) or on the Image Editor's 2D cursor, otherwise it goes to the bottom left corner.
+* ``Add Adjustment Layer``, under the ``Adjustments`` title (see :ref:`adjustment-layers`).
+* ``Import PNG``: brings an image in (``.png``, ``.jpg``, ``.bmp`` or ``.tga``), **at its own size, never scaled**. It's centered on the 3D cursor when the cursor sits on the model (3D Viewport) or on the Image Editor's 2D cursor, otherwise it goes to the bottom left corner. After the file browser it asks:
+
+  * ``Add as New Layer``: a new layer above the active one.
+  * ``Replace Active Layer``: the image replaces the pixels of the active layer. The layer keeps its name, opacity, blend mode, adjustments and mask. Greyed out on a group, an adjustment layer, a locked layer or a hidden layer.
+  * ``Remember my choice``: don't ask again, always do the same. To get the question back, go to the Preferences: ``General`` > ``Layers`` > ``Import PNG`` > ``Ask``.
+
 * ``Export PNG``: asks what to write, then opens the file browser. The colors go out byte for byte.
 
   .. image:: _static/images/v2/layers-export-question.png
@@ -222,7 +325,7 @@ Hidden and locked layers
 
 * A **hidden** layer (or a layer inside a hidden group) can't be edited: every tool, ``Delete``, ``Cut``, ``Paste``, the Move tool and the transform box refuse it. The eyedropper still reads it.
 * A **locked** layer refuses the same edits. ``Copy`` still works.
-* Lock and hide protect the **pixels**: a locked or hidden layer can still be renamed, moved in the list, deleted, merged and exported.
+* Lock and hide protect the **pixels**: a locked or hidden layer can still be renamed, moved in the list, deleted and exported. A locked layer can be merged; a hidden one is left out of merges (see :ref:`layers` > Layer Operations menu).
 * The ``Background`` layer of a new canvas starts locked.
 
 Layer shortcuts

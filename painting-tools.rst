@@ -154,6 +154,7 @@ Eraser
 * It's the Brush with the color taken out: same footprint, ``Pixel Perfect``, ``Bleed``, lines from the last dab and behavior on the model.
 * With a fill pattern it erases only through the pattern's set texels and never touches the gaps.
 * Its preview is a neutral grey at the eraser's strength.
+* On a ``Pass Through`` layer: it fades the Blur, Scramble and Shading by its strength (see :ref:`pass-through`).
 
 Line
 ----
@@ -247,13 +248,16 @@ Blur and Scramble
 
 **Blur** (:kbd:`Shift+Alt+H`): box blur, pixel aware (it never makes sub-pixels). Two modes:
 
-* ``Blur``: softens the texels under the brush, each one averaged with its neighbours (new colors come out of it). Dragging over a spot again blurs it further. Alpha is averaged too, so blurring next to transparent texels makes semi transparent ones.
+* ``Blur``: softens the texels under the brush, each one averaged with its neighbours (new colors come out of it). Dragging over a spot again blurs it further. Alpha is averaged too: blur next to transparent texels and you get semi transparent texels, **in the same colors** (the edge doesn't get darker).
 * ``Scramble``: shuffles the texels under the brush around. The area gets noisy and **keeps exactly the colors it already had** (great for wood grain, rust, grass or dirt without breaking your palette).
 * ``Strength``: Blur, how far each texel goes towards the average of its neighbours. Scramble, how many texels swap places on each dab.
 
   * ``Strength Pressure`` (the stylus icon right of ``Strength``): a light press blurs less, or swaps fewer texels.
 
 * The footprint is the brush ``Size`` and shape, never smaller than 3 texels.
+
+.. tip::
+    **Non-destructive blur or scramble**: create a new layer and set the blend mode to ``Pass Through``, paint the blur on the pass through layer and all layers under it are affected. See :ref:`pass-through`.
 
 Shading
 -------
@@ -273,6 +277,7 @@ Shading
 * Transparent texels are left alone in ``Simple Shading`` and ``Hue Shifting``.
 * :kbd:`Ctrl+Shift+click` shades a straight line from the last dab (see :ref:`lines-from-last-dab`).
 * The size and shape are the brush's, and ``Size Pressure`` works too.
+* **Non-destructive shading**: create a new layer and set the blend mode to ``Pass Through``, shading changes the layers under it. The layer can be faded with the Eraser, hidden or deleted (``Simple Shading`` and ``Hue Shifting``). See :ref:`pass-through`.
 
 Pixel Spray
 -----------

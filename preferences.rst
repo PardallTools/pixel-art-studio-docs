@@ -61,6 +61,23 @@ Selection
 
 Neither color is ever saved into the texture. See :doc:`selection-and-transform`.
 
+Layers
+~~~~~~
+
+* ``Import PNG`` (``Ask``): what ``Import PNG`` does with the image.
+
+  * ``Ask``: asks every time (new layer, or replace the active layer).
+  * ``New Layer`` and ``Replace Layer``: no question, it always does that. You get one of these when you tick ``Remember my choice``.
+  * Set it back to ``Ask`` to get the question again (see :doc:`layers`).
+
+Copy Merged
+~~~~~~~~~~~
+
+What ``Copy Merged`` leaves out (see :ref:`copy-cut-paste`):
+
+* ``Ignore Pixel Art Canvas layer`` (on): skips the pixel grid layer.
+* ``Ignore the layer named "Background"`` (on): skips the layer named ``Background``, so you get the art without the white behind it.
+
 Pixel Grid
 ~~~~~~~~~~
 

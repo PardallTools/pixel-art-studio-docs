@@ -106,15 +106,25 @@ Delete
 Copy, cut and paste
 -------------------
 
-The three icons and the ``Paste as New Layer`` button in the row under the selection tools. Pixel Art Studio has its own pixel clipboard: it keeps the selection's shape (a lasso pastes back lasso shaped), and it survives switching layers and canvases.
+The three icons, the ``Paste as New Layer`` button and the ``Copy Merged`` icon right of it, in the row under the selection tools. Pixel Art Studio has its own pixel clipboard: it keeps the selection's shape (a lasso pastes back lasso shaped), and it survives switching layers and canvases.
 
 * **Copy** (:kbd:`Ctrl+Shift+C`): copies the selected pixels of the **active layer** (not everything you see).
 * **Cut** (:kbd:`Ctrl+Shift+X`): copies and clears them from the active layer.
 * **Paste** (:kbd:`Ctrl+Shift+V`): pastes onto the active layer, **at the same place the pixels were taken from**. What was pasted becomes the selection, so you can drag it away (or transform it) right after.
 * **Paste as New Layer**: the same, on a new layer named ``Pasted`` above the active one.
+* **Copy Merged** (the icon right of ``Paste as New Layer``): copies **everything visible that is under the selection**, without having to select all the individual layers.
+
+  * Blend modes, masks, adjustment layers and ``Pass Through`` are included.
+  * Then paste it, or use ``Paste as New Layer`` to get it as one new layer.
+  * You need a selection. With nothing selected, the icon is greyed out.
+  * By default it skips the pixel grid layer and the layer named ``Background``, so you get the art without the grid and without the white behind it. Change this in the Preferences: ``General`` > ``Copy Merged``.
+  * No shortcut by default, but you can add one.
 
 .. tip::
     To move art to another layer: select it, :kbd:`Ctrl+Shift+X`, pick the other layer in the ``Layers`` panel and :kbd:`Ctrl+Shift+V`. It lands at the same place, still selected. To paste an image copied in another program, use ``Paste Image as Layer`` in :doc:`layers`.
+
+.. tip::
+    Flatten part of your drawing without merging the layers: select it, ``Copy Merged``, then ``Paste as New Layer``. Your layers don't change.
 
 Flip
 ----

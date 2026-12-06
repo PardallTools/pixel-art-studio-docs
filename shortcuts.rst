@@ -275,6 +275,9 @@ Clipboard
    * - **Paste**
      - :kbd:`Ctrl+Shift+V`
      - :kbd:`Ctrl+V`
+   * - **Copy Merged**
+     - None
+     - None
 
 Paste writes into whatever layer is **active**, which is how you move pixels from one layer to another: select on one layer, cut, pick another layer, paste.
 

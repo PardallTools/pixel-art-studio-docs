@@ -90,6 +90,7 @@ Every drawing, selection and layer tool works in the **3D Viewport and in the Im
 
   * **Select by topology**: grabs the half pixels along diagonal UV edges that every other tool leaves behind.
   * **Copy, cut and paste across layers** (:kbd:`Ctrl+Shift+C` / :kbd:`Ctrl+Shift+X` / :kbd:`Ctrl+Shift+V`), and ``Paste as New Layer``.
+  * **Copy Merged**: copy everything visible that is under a selection, without having to select all the individual layers.
   * Flip the selection horizontally and vertically.
   * The selection clears itself when you put the tools away (optional).
 
@@ -98,9 +99,11 @@ Every drawing, selection and layer tool works in the **3D Viewport and in the Im
   * **Layers** like in painting programs: add, remove, duplicate, move up and down, merge down and merge selected, lock, visibility, opacity.
   * **Groups**: group and ungroup layers, nested groups, group opacity and visibility (affects all layers inside the group).
   * **19 blend modes** (Aseprite's set), on layers and on groups, with Photoshop style group blending.
-  * **Clipping layers and layer masks** like Photoshop and Krita: shade inside a shape, hide without erasing, change your mind later.
+  * **Clipping layers and layer masks** like Photoshop and Krita: shade inside a shape, hide without erasing, change your mind later. **Preview a mask** in black and white with one click (or :kbd:`Alt+click`).
   * **Non-destructive adjustments**: ``Brightness/Contrast``, ``Hue/Saturation`` and ``Color Curve``, stackable, on a layer or on a whole group.
-  * **Import and export**: export a layer or a group as a cropped PNG, or the whole texture (``Export Texture``, what ``Image > Save As`` writes), import images as layers, and **paste images from any program's clipboard** as a new layer.
+  * **Adjustment layers**: adjustment as a layer, that changes every layer under it. It can also have a mask, so the adjustment affects just the masked area.
+  * ``Pass Through`` **blend mode**: non destructive Blur, Scramble and Shading, that affects the layers under the layer that is "Pass Through".
+  * **Import and export**: export a layer or a group as a cropped PNG, or the whole texture (``Export Texture``, what ``Image > Save As`` writes), import images as a new layer or **in place of the active layer**, and **paste images from any program's clipboard** as a new layer.
   * ``Texture Dilation``: grows the colors of the art into the transparent texels around it, **so UV seams don't bleed the background in** (in a game engine, for example). On a layer, a group or the whole texture, with a live preview.
   * Photoshop and Krita muscle memory in ``Pixel Art Studio Only``: :kbd:`Ctrl+Shift+N`, :kbd:`Ctrl+J`, :kbd:`Ctrl+E`, :kbd:`Ctrl+G`.
 
